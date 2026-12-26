@@ -18,15 +18,15 @@ import java.util.*;
 public final class CustomLobbyPaper extends JavaPlugin implements Listener, CommandExecutor {
     private final Set<UUID> vanished = new HashSet<>();
     private final Set<UUID> afk = new HashSet<>();
-    private BukkitTask displayTask;\n    private LobbyEditor editor;
+    private BukkitTask displayTask;\n    private LobbyEditor editor;\n    private ServerNavigator navigator;
 
     @Override public void onEnable() {
         saveDefaultConfig();
-        for (String name : List.of("lobby","spawn","customlobby","fly","vanish","announce","afk")) {
+        for (String name : List.of("lobby","spawn","customlobby","fly","vanish","announce","afk","servers")) {
             PluginCommand cmd = getCommand(name);
             if (cmd != null) cmd.setExecutor(this);
         }
-        editor = new LobbyEditor(this);\n        Bukkit.getPluginManager().registerEvents(this, this);\n        Bukkit.getPluginManager().registerEvents(editor, this);
+        editor = new LobbyEditor(this);\n        navigator = new ServerNavigator(this);\n        Bukkit.getPluginManager().registerEvents(this, this);\n        Bukkit.getPluginManager().registerEvents(editor, this);\n        Bukkit.getPluginManager().registerEvents(navigator, this);
         displayTask = Bukkit.getScheduler().runTaskTimer(this, this::updateDisplays, 20L, 20L);
         getLogger().info("CustomLobbyPaper enabled.");
     }
@@ -64,7 +64,7 @@ public final class CustomLobbyPaper extends JavaPlugin implements Listener, Comm
 
     @Override public boolean onCommand(CommandSender sender, Command command, String label, String[] args) {
         String name=command.getName().toLowerCase(Locale.ROOT);
-        if(name.equals("lobby") || (name.equals("spawn") && (args.length==0 || !args[0].equalsIgnoreCase("set")))){
+        if(name.equals("servers")){\n            if(!(sender instanceof Player p)){sender.sendMessage("Players only.");return true;}\n            navigator.open(p);return true;\n        }\n        if(name.equals("lobby") || (name.equals("spawn") && (args.length==0 || !args[0].equalsIgnoreCase("set")))){
             if(!(sender instanceof Player p)){sender.sendMessage("Players only.");return true;} teleportSpawn(p);return true;
         }
         if(name.equals("spawn") && args.length>0 && args[0].equalsIgnoreCase("set")){
