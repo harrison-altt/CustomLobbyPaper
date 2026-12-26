@@ -28,6 +28,9 @@ commands:
   afk:
     description: Toggle AFK status
     permission: customlobby.afk
+  servers:
+    description: Open server navigator
+    permission: customlobby.use
 permissions:
   customlobby.use: {default: true}
   customlobby.spawn: {default: true}
