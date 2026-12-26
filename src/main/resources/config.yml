@@ -1,0 +1,21 @@
+general:
+  prefix: '&8[&bLobby&8] '
+  teleport-on-join: true
+  protect-worlds: true
+  scoreboard:
+    enabled: true
+    title: '&b&lYOUR SERVER'
+    lines:
+      - '&7Welcome, &f%player%'
+      - '&7'
+      - '&bOnline: &f%online%'
+      - '&bWorld: &f%world%'
+      - '&7'
+      - '&ewww.example.com'
+  tablist:
+    enabled: true
+    header: '&b&lYOUR SERVER\n&7Welcome to the lobby'
+    footer: '&7Online: &f%online%\n&ewww.example.com'
+spawn: {}
+protection:
+  worlds: []
