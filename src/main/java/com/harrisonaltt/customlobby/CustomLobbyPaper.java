@@ -89,7 +89,20 @@ public final class CustomLobbyPaper extends JavaPlugin implements Listener, Comm
             if(!sender.hasPermission("customlobby.admin"))return deny(sender);
             if(args.length==1 && args[0].equalsIgnoreCase("reload")){reloadConfig();sender.sendMessage(color("&aConfiguration reloaded."));return true;}
             if(args.length==1 && args[0].equalsIgnoreCase("info")){sender.sendMessage(color("&bCustomLobbyPaper &7v"+getDescription().getVersion()+" &8| &7Paper 26.3"));return true;}
-            sender.sendMessage(color("&bCommands: &f/cl reload, /cl info, /spawn set"));return true;
+            if(args.length==1 && args[0].equalsIgnoreCase("editor")){
+                if(!(sender instanceof Player p)){sender.sendMessage("Players only.");return true;}
+                editor.open(p); return true;
+            }
+            if(args.length>=3 && args[0].equalsIgnoreCase("line")){
+                int line;
+                try { line=Integer.parseInt(args[1]); } catch(NumberFormatException ex){sender.sendMessage(color("&cLine must be a number."));return true;}
+                List<String> lines=new ArrayList<>(getConfig().getStringList("general.scoreboard.lines"));
+                if(line<1 || line>lines.size()){sender.sendMessage(color("&cLine must be between 1 and "+lines.size()+"."));return true;}
+                lines.set(line-1,String.join(" ",Arrays.copyOfRange(args,2,args.length)));
+                getConfig().set("general.scoreboard.lines",lines);saveConfig();
+                sender.sendMessage(color("&aSidebar line "+line+" saved."));return true;
+            }
+            sender.sendMessage(color("&bCommands: &f/cl editor, /cl line <number> <text>, /cl reload, /cl info, /spawn set"));return true;
         }
         if(!(sender instanceof Player p)){sender.sendMessage("Players only.");return true;}
         if(name.equals("fly")){
