@@ -1,0 +1,39 @@
+name: CustomLobbyPaper
+version: 0.1.0
+main: com.harrisonaltt.customlobby.CustomLobbyPaper
+api-version: '26.3'
+authors: [harrison-altt]
+description: Configurable Paper lobby management plugin
+commands:
+  lobby:
+    description: Return to lobby spawn
+    aliases: [hub, l]
+    permission: customlobby.use
+  spawn:
+    description: Teleport to or set lobby spawn
+    permission: customlobby.spawn
+  customlobby:
+    description: Plugin administration
+    aliases: [cl]
+    permission: customlobby.admin
+  fly:
+    description: Toggle lobby flight
+    permission: customlobby.fly
+  vanish:
+    description: Toggle vanish
+    permission: customlobby.vanish
+  announce:
+    description: Broadcast announcement
+    permission: customlobby.announce
+  afk:
+    description: Toggle AFK status
+    permission: customlobby.afk
+permissions:
+  customlobby.use: {default: true}
+  customlobby.spawn: {default: true}
+  customlobby.admin: {default: op}
+  customlobby.fly: {default: op}
+  customlobby.vanish: {default: op}
+  customlobby.announce: {default: op}
+  customlobby.afk: {default: true}
+  customlobby.build: {default: op}
