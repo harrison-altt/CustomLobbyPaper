@@ -18,7 +18,7 @@ import java.util.*;
 public final class CustomLobbyPaper extends JavaPlugin implements Listener, CommandExecutor {
     private final Set<UUID> vanished = new HashSet<>();
     private final Set<UUID> afk = new HashSet<>();
-    private BukkitTask displayTask;
+    private BukkitTask displayTask;\n    private LobbyEditor editor;
 
     @Override public void onEnable() {
         saveDefaultConfig();
@@ -26,7 +26,7 @@ public final class CustomLobbyPaper extends JavaPlugin implements Listener, Comm
             PluginCommand cmd = getCommand(name);
             if (cmd != null) cmd.setExecutor(this);
         }
-        Bukkit.getPluginManager().registerEvents(this, this);
+        editor = new LobbyEditor(this);\n        Bukkit.getPluginManager().registerEvents(this, this);\n        Bukkit.getPluginManager().registerEvents(editor, this);
         displayTask = Bukkit.getScheduler().runTaskTimer(this, this::updateDisplays, 20L, 20L);
         getLogger().info("CustomLobbyPaper enabled.");
     }
